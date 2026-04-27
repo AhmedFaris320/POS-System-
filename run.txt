@@ -1,0 +1,1 @@
+& "C:/Users/Computer/OneDrive/Desktop/POS SYSTEM/.venv/Scripts/python.exe" "C:/Users/Computer/OneDrive/Desktop/POS SYSTEM/admin/admin.py"

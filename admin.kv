@@ -1,0 +1,166 @@
+<AdminScreen>:
+    id: admin_win
+    orientation: "vertical"
+    canvas.before:
+        Color:
+            rgba: (1,1,1,1)
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+    BoxLayout:
+        id: top_nav
+        size_hint_y: None
+        height: 30
+        canvas.before:
+            Color:
+                rgba: (.06,.45,.45,1)
+            Rectangle:
+                size: self.size
+                pos: self.pos
+
+        Button:
+            id: file_trigger
+            text: "File"
+            on_release: root.open_file_dropdown(self)
+            size_hint: (.1,None)
+            height: 30
+
+        Label:
+            text:"AdminDashboard"
+            bold: True
+            size_hint: (.9,None)
+            height: 30
+
+    BoxLayout:
+        id: content_nav
+
+        BoxLayout:
+            id: nav_tabs
+            size_hint_x: .2
+            orientation: "vertical"
+            spacing: 3
+            canvas.before:
+                Color:
+                    rgba: (.06,.40,.4,1)
+                Rectangle:
+                    size: self.size
+                    pos: self.pos
+            ToggleButton:
+                id: user_togle
+                text: "Manage User"
+                size_hint_y : .1
+                background_color: (.06,.47,.47,1)
+                background_normal: ""
+                state: 'down'
+                group: 'nav_group'
+                on_state: if self.state == 'down': root.change_screen(self)
+            ToggleButton:
+                id: products_togle
+                text: "Manage Products"
+                size_hint_y : .1
+                background_color: (.06,.47,.47,1)
+                background_normal: ""
+                group: 'nav_group'
+                on_state: if self.state == 'down': root.change_screen(self)
+            ToggleButton:
+                id: analysis_togle
+                text: "Product Analysis"
+                size_hint_y : .1
+                background_color: (.06,.47,.47,1)
+                background_normal: ""
+                group: 'nav_group'
+                on_state: if self.state == 'down': root.change_screen(self)
+                 
+            Label:
+                id:sp
+                text: " "
+                size_hint_y :.7
+        BoxLayout:
+            id: all_content
+            size_hint_x: .8
+            paddding : (20,10)
+            ScreenManager:
+                id:scrn_mngr
+                Screen:
+                    id: content
+                    name:"scrn_content"
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: 10
+                        BoxLayout:
+                            id: scr_contents
+                            size_hint_y: 0.8
+                        BoxLayout:
+                            id: ops_field
+                            spacing: 10
+                            size_hint_y: None
+                            height: 35
+                        BoxLayout:
+                            id: ops_btns
+                            spacing: 10
+                            size_hint_y: None
+                            height: 50
+                            Button:
+                                id: crud_add
+                                text: "Add User"
+                                on_release: root.add_user_fields()
+                                background_color: (.06,.45,.45,1)
+                            Button:
+                                id: crud_update
+                                text: "Update User"
+                                background_color: (.06,.45,.45,1)
+                            Button:
+                                id: crud_remove
+                                text: "Remove User"
+                                background_color: (.06,.45,.45,1)
+                                  
+
+
+                Screen:
+                    id:product_content
+                    name:"scrn_productcontent"
+                    BoxLayout:
+                        orientation: "vertical"
+                        BoxLayout:
+                            id: product_scr_contents
+                            size_hint_y: 0.8
+                        BoxLayout:
+                            id: product_ops_field
+                            spacing: 10
+                            size_hint_y: None
+                            height: 35
+                        BoxLayout:
+                            id: product_ops_btns
+                            spacing: 10
+                            size_hint_y: None
+                            height: 50
+                            Button:
+                                id: product_crud_add
+                                text: "Add Product"
+                                background_color: (.06,.45,.45,1)
+                            Button:
+                                id: product_crud_update
+                                text: "Update Product"
+                                background_color: (.06,.45,.45,1)
+                            Button:
+                                id: product_crud_remove
+                                text: "Remove Product"
+                                background_color: (.06,.45,.45,1)
+                        
+                Screen:
+                    id:scrn_analysis
+                    name:"scrn_analysis"
+                    BoxLayout:
+                        orientation: "vertical"
+                        BoxLayout:
+                            id: analysis_content
+                            size_hint_y: 0.9
+                        BoxLayout:
+                            size_hint_y: None
+                            height: 40
+                            Button:
+                                id: choose_product_btn
+                                text: "Choose Product"
+                                on_release: root.open_product_selector()
+                                background_color: (.2,.6,.6,1)

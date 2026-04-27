@@ -1,0 +1,228 @@
+<OperaterScreen>:
+    id: main_window
+    orientation: "vertical"
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 1)
+        Rectangle:
+            size: self.size
+            pos: self.pos
+    BoxLayout:
+        id: header
+        size_hint_y: None
+        height: 40
+        canvas.before:
+            Color:
+                rgba: (0.06, 0.45, 0.45, 1)
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        Label:
+            text: "Ahmed Faris POS System"
+            size_hint_x: 0.9
+            bold: True
+            color: (1, 1, 1, 1)
+        Button:
+            id:loggedin_user
+            text: "jdoe"
+            size_hint_x: 0.1
+            color: (1, 1, 1, 1)
+            underline:True
+            on_release:root.logout()
+    
+    BoxLayout:
+        id: current
+        size_hint_y: None
+        height: 50
+        canvas.before:
+            Color:
+                rgba: (1, 1, 1, 1)
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        Button:
+            text: "Current Item:"
+            background_normal: ""
+            background_color: (0.06, 0.45, 0.45, 1)
+            color: (1, 1, 1, 1)
+            size_hint_x: 0.4
+        Button:
+            id: our_product
+            text: "Default Product"  
+            background_normal: ""
+            background_color: (0.06, 0.55, 0.55, 1)
+            color: (1, 1, 1, 1)
+        Button:
+            id: our_price
+            text: "0.00"
+            background_normal: ""
+            background_color: (0.06, 0.65, 0.65, 1)
+            color: (1, 1, 1, 1)
+            size_hint_x: 0.2
+    
+    BoxLayout:
+        padding: 10
+        BoxLayout:
+            id: product_details
+            orientation: "vertical"
+            size_hint_x: 0.8
+            spacing: 10
+            BoxLayout:
+                id: product_labels
+                size_hint_y: None
+                height: 40
+                canvas.before:
+                    Color:
+                        rgba: (0.06, 0.45, 0.45, 1)
+                    Rectangle:
+                        size: self.size
+                        pos: self.pos
+                Button:
+                    text: "Qty"
+                    size_hint_x: 0.08
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+                Button:
+                    text: "Product Code" 
+                    size_hint_x: 0.3
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+                Button:
+                    text: "Disc"
+                    size_hint_x: 0.1
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+                Button:
+                    text: "Disc %"
+                    size_hint_x: 0.1
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+                Button:
+                    text: "VAT"
+                    size_hint_x: 0.1
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+                Button:
+                    text: "Price"
+                    size_hint_x: 0.1
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+                Button:
+                    text: "Product Total"
+                    size_hint_x: 0.2
+                    font_size: 11
+                    background_normal: ""
+                    background_color: (0.06, 0.45, 0.45, 1)
+                    color: (1, 1, 1, 1)
+
+            BoxLayout:
+                id: productinput
+                size_hint_y: None
+                height: 40
+                TextInput:
+                    id: qty_input
+                    size_hint_x: 0.08
+                    multiline: False
+                TextInput:
+                    id: code_input
+                    size_hint_x: 0.28
+                    multiline: False
+                    on_text_validate: root.update_purchases()   
+                TextInput:
+                    id: disc_input
+                    size_hint_x: 0.1
+                    multiline: False
+                TextInput:
+                    id: discper_input
+                    size_hint_x: 0.1
+                    multiline: False
+                TextInput:
+                    id: vat_input
+                    size_hint_x: 0.08
+                    multiline: False
+                TextInput:
+                    id: price_input
+                    size_hint_x: 0.12
+                    multiline: False
+                TextInput:
+                    id: total_input
+                    size_hint_x: 0.24
+                    multiline: False 
+            BoxLayout:
+                id: add_to_cart
+                orientation: "vertical"
+                BoxLayout:
+                    size_hint_y: None
+                    height: 30
+                    spacing: 5
+                    canvas.before:
+                        Color:
+                            rgba: (0.06, 0.45, 0.45, 1)
+                        Rectangle:
+                            size: self.size
+                            pos: self.pos
+                    Label:
+                        text: "Code"
+                        size_hint_x: 0.18
+                        color: (1, 1, 1, 1)
+                        font_size: 10
+                    Label:
+                        text: "Product name"
+                        size_hint_x: 0.32
+                        color: (1, 1, 1, 1)
+                        font_size: 10
+                    Label:
+                        text: "Qty"
+                        size_hint_x: 0.12
+                        color: (1, 1, 1, 1)
+                        font_size: 10
+                    Label:
+                        text: "Disc"
+                        size_hint_x: 0.12
+                        color: (1, 1, 1, 1)
+                        font_size: 10
+                    Label:
+                        text: "Price"
+                        size_hint_x: 0.13
+                        color: (1, 1, 1, 1)
+                        font_size: 10
+                    Label:
+                        text: "Product total"
+                        size_hint_x: 0.13
+                        color: (1, 1, 1, 1)
+                        font_size: 10    
+                GridLayout:
+                    id: Products
+                    cols: 1
+        BoxLayout:
+            id: preview
+            orientation: "vertical"
+            size_hint_x: 0.2
+            TextInput:
+                id: Recipt
+                readonly: True
+                text: " The Collector \n 123 Main st\n Knowhere, Space \n Tel: (555)-123-456 \n Receipt No: \n Date:\n\n "
+    BoxLayout:
+        id: footer
+        size_hint_y: None
+        height: 30
+        canvas.before:
+            Color:
+                rgba: (0.06, 0.45, 0.45, 1)
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        Label:
+            text:"Maintained By Ahmed Faris"

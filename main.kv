@@ -1,0 +1,32 @@
+<MainRoot>:
+    orientation: 'vertical'
+    ScreenManager:
+        id: scrn_mngr_main
+
+        Screen:
+            name: 'screensi'
+            SignInScreen:
+
+        Screen:
+            name: 'screenadmin'
+            AdminScreen:
+
+        Screen:
+            name: 'screen_op'
+            OperaterScreen:
+<MainWindow>
+    id:main_win
+
+    ScreenManager:
+        id:scrn_mngr_main
+
+        Screen:
+            id:screen_si
+            name: "screensi"
+            
+        Screen:
+            id:screen_ad
+            name: "screenadmin"
+        Screen:
+            id:screen_op
+            name: "screen_op"
